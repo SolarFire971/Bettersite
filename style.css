@@ -1,11 +1,21 @@
 :root {
-  color-scheme: dark;
-  --ink: #081719;
-  --ink-soft: #102324;
-  --paper: #f0eee6;
-  --muted: #a4b2ad;
-  --accent: #c4f36b;
-  --line: rgba(235, 244, 230, 0.16);
+  color-scheme: light;
+  --ink: #181412;
+  --ink-soft: #f7eedb;
+  --paper: #fbf5ec;
+  --muted: #555048;
+  --label: #444038;
+  --accent: #f79468;
+  --accent-deep: #e8793a;
+  --highlight: #f5a623;
+  --secondary: #2e6b5c;
+  --tertiary: #c9446c;
+  --surface: #f7eedb;
+  --surface-2: #f2e6cc;
+  --card: #ffffff;
+  --border: #e7dece;
+  --border-strong: #c9b994;
+  --line: var(--border);
   --page-gutter: clamp(1.25rem, 6vw, 6.5rem);
   font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
   font-synthesis: none;
@@ -22,8 +32,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -39,7 +49,7 @@ a {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--secondary);
   outline-offset: 5px;
 }
 
@@ -66,9 +76,9 @@ a:focus-visible {
   width: 2.2rem;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--secondary);
   border-radius: 50%;
-  color: var(--accent);
+  color: var(--secondary);
   font-family: Georgia, serif;
   font-size: 1.25rem;
   font-style: italic;
@@ -92,7 +102,7 @@ a:focus-visible {
 .main-nav {
   display: flex;
   gap: clamp(1.25rem, 3vw, 3rem);
-  color: #c7d0ca;
+  color: var(--label);
   font-size: 0.83rem;
 }
 
@@ -110,7 +120,7 @@ a:focus-visible {
   gap: 0.35rem;
   border: 1px solid var(--line);
   background: transparent;
-  color: var(--paper);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -136,7 +146,7 @@ a:focus-visible {
 
 .main-nav a:hover,
 .site-footer > a:last-child:hover {
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 .button {
@@ -157,7 +167,7 @@ a:focus-visible {
 
 .button:hover {
   background: transparent;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .button-small {
@@ -189,7 +199,7 @@ a:focus-visible {
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 1.6rem;
-  color: var(--accent);
+  color: var(--secondary);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -201,7 +211,7 @@ a:focus-visible {
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 1rem rgba(196, 243, 107, 0.75);
+  box-shadow: 0 0 1rem rgba(247, 148, 104, 0.45);
 }
 
 h1,
@@ -226,7 +236,10 @@ h1 {
 
 h1 em,
 h2 em {
-  color: var(--accent);
+  background: linear-gradient(135deg, var(--accent-deep), var(--highlight) 55%, var(--tertiary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
 }
@@ -234,7 +247,7 @@ h2 em {
 .hero-intro {
   max-width: 31rem;
   margin-bottom: 2rem;
-  color: #bdc9c3;
+  color: var(--muted);
   font-size: clamp(1rem, 1.3vw, 1.14rem);
 }
 
@@ -249,7 +262,7 @@ h2 em {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
-  color: var(--paper);
+  color: var(--ink);
   font-size: 0.86rem;
   font-weight: 600;
 }
@@ -273,7 +286,7 @@ h2 em {
 
 .hero-location span {
   margin-right: 0.45rem;
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 .hero-visual {
@@ -287,7 +300,7 @@ h2 em {
   position: absolute;
   z-index: 1;
   inset: 0;
-  border: 1px solid rgba(240, 238, 230, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   content: "";
   pointer-events: none;
 }
@@ -309,12 +322,13 @@ h2 em {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.2rem 1.4rem;
-  background: linear-gradient(transparent, rgba(5, 14, 15, 0.85));
+  background: linear-gradient(transparent, rgba(24, 20, 18, 0.85));
+  color: #fff;
   font-size: 0.8rem;
 }
 
 .caption-index {
-  color: var(--accent);
+  color: #ffb088;
   font-size: 0.68rem;
   letter-spacing: 0.12em;
 }
@@ -328,9 +342,9 @@ h2 em {
   aspect-ratio: 1;
   align-content: center;
   justify-items: center;
-  border: 1px solid rgba(240, 238, 230, 0.7);
+  border: 1px solid rgba(255, 241, 223, 0.7);
   border-radius: 50%;
-  color: var(--paper);
+  color: #fff1df;
   font-family: Georgia, serif;
   font-size: 1.25rem;
   font-style: italic;
@@ -350,7 +364,7 @@ h2 em {
   z-index: 0;
   width: 27rem;
   aspect-ratio: 1;
-  border: 1px solid rgba(196, 243, 107, 0.07);
+  border: 1px solid rgba(247, 148, 104, 0.12);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -401,7 +415,7 @@ h2 {
 
 .intro-copy {
   max-width: 27rem;
-  color: #b7c2bc;
+  color: var(--muted);
   font-size: 0.96rem;
 }
 
@@ -411,12 +425,12 @@ h2 {
 
 .expertise-section {
   padding: 6rem 0 7rem;
-  background: var(--paper);
+  background: var(--surface);
   color: var(--ink);
 }
 
 .expertise-section .eyebrow {
-  color: #4a6a43;
+  color: var(--secondary);
 }
 
 .section-heading {
@@ -432,38 +446,39 @@ h2 {
 }
 
 .expertise-section .section-heading h2 em {
-  color: #477044;
+  color: var(--secondary);
 }
 
 .section-note {
   max-width: 21rem;
   margin-bottom: 0.4rem;
-  color: #56625b;
+  color: var(--muted);
   font-size: 0.93rem;
 }
 
 .expertise-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid rgba(8, 23, 25, 0.2);
-  border-left: 1px solid rgba(8, 23, 25, 0.2);
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
 }
 
 .expertise-card {
   position: relative;
   min-height: 16.5rem;
   padding: 1.5rem 1.6rem 2rem;
-  border-right: 1px solid rgba(8, 23, 25, 0.2);
-  border-bottom: 1px solid rgba(8, 23, 25, 0.2);
+  background: var(--card);
+  border-right: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
   transition: background 180ms ease;
 }
 
 .expertise-card:hover {
-  background: #e6e9dc;
+  background: var(--surface-2);
 }
 
 .card-number {
-  color: #66746a;
+  color: var(--muted);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
 }
@@ -474,9 +489,9 @@ h2 {
   height: 2.6rem;
   place-items: center;
   margin: 1.3rem 0 1rem;
-  border: 1px solid rgba(8, 23, 25, 0.22);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
-  color: #477044;
+  color: var(--secondary);
   font-size: 1.25rem;
 }
 
@@ -491,7 +506,7 @@ h2 {
 .expertise-card p {
   max-width: 24rem;
   margin-bottom: 0;
-  color: #5b6861;
+  color: var(--muted);
   font-size: 0.86rem;
 }
 
@@ -503,7 +518,7 @@ h2 {
   position: absolute;
   top: 1.4rem;
   right: 1.5rem;
-  color: #477044;
+  color: var(--secondary);
 }
 
 .expertise-filters {
@@ -515,10 +530,10 @@ h2 {
 
 .filter-button {
   padding: 0.55rem 0.9rem;
-  border: 1px solid rgba(8, 23, 25, 0.25);
+  border: 1px solid var(--border-strong);
   border-radius: 2rem;
   background: transparent;
-  color: #405047;
+  color: var(--label);
   cursor: pointer;
   font: inherit;
   font-size: 0.75rem;
@@ -535,14 +550,14 @@ h2 {
 .filter-button:focus-visible,
 .menu-toggle:focus-visible,
 .contact-form button:focus-visible {
-  outline: 2px solid #477044;
+  outline: 2px solid var(--secondary);
   outline-offset: 3px;
 }
 
 .filter-status {
   min-height: 1.25rem;
   margin: 0 0 0.6rem;
-  color: #5b6861;
+  color: var(--muted);
   font-size: 0.74rem;
 }
 
@@ -557,7 +572,7 @@ h2 {
 }
 
 .pricing-section .section-note {
-  color: #b7c2bc;
+  color: var(--muted);
 }
 
 .pricing-table-wrap {
@@ -593,24 +608,24 @@ h2 {
 }
 
 .pricing-table tbody td {
-  color: #b7c2bc;
+  color: var(--muted);
   font-size: 0.82rem;
 }
 
 .pricing-table .price-value {
-  color: var(--accent);
+  color: var(--secondary);
   font-weight: 650;
   white-space: nowrap;
 }
 
 .table-link {
-  color: var(--paper);
+  color: var(--ink);
   font-size: 0.78rem;
   white-space: nowrap;
 }
 
 .table-link span {
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 .pricing-note {
@@ -656,7 +671,7 @@ h2 {
   bottom: 1rem;
   left: 1rem;
   padding: 0.8rem 1rem;
-  background: rgba(8, 23, 25, 0.82);
+  background: rgba(24, 20, 18, 0.82);
   color: var(--paper);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -666,7 +681,7 @@ h2 {
 .studio-copy > p:not(.eyebrow) {
   max-width: 28rem;
   margin: 1.6rem 0 2rem;
-  color: #b7c2bc;
+  color: var(--muted);
 }
 
 .studio-facts {
@@ -685,7 +700,7 @@ h2 {
 }
 
 .studio-facts strong {
-  color: var(--accent);
+  color: var(--secondary);
   font-size: 1.8rem;
   font-weight: 500;
   letter-spacing: -0.04em;
@@ -698,7 +713,16 @@ h2 {
 
 .work-section {
   padding: 6.5rem 0;
-  background: var(--ink-soft);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.work-section .eyebrow {
+  color: var(--accent);
+}
+
+.work-section .text-link {
+  color: var(--paper);
 }
 
 .work-layout {
@@ -711,7 +735,7 @@ h2 {
 .work-copy > p:not(.eyebrow) {
   max-width: 24rem;
   margin: 1.5rem 0 2rem;
-  color: #b7c2bc;
+  color: rgba(255, 241, 223, 0.78);
 }
 
 .work-image {
@@ -730,7 +754,7 @@ h2 {
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.8rem;
-  color: var(--muted);
+  color: rgba(255, 241, 223, 0.68);
   font-size: 0.69rem;
 }
 
@@ -777,7 +801,7 @@ h2 {
   position: absolute;
   top: 50%;
   right: 0.25rem;
-  color: var(--accent);
+  color: var(--secondary);
   content: "+";
   font-size: 1.35rem;
   font-weight: 400;
@@ -789,14 +813,14 @@ h2 {
 }
 
 .faq-item summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--secondary);
   outline-offset: -2px;
 }
 
 .faq-item p {
   max-width: 42rem;
   margin: -0.15rem 2rem 1.4rem 0;
-  color: #b7c2bc;
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -837,7 +861,7 @@ h2 {
 
 .contact-details p {
   margin-bottom: 0.5rem;
-  color: #b7c2bc;
+  color: var(--muted);
 }
 
 .contact-form {
@@ -853,7 +877,7 @@ h2 {
 
 .contact-form label {
   margin-top: 0.55rem;
-  color: #d7ded8;
+  color: var(--label);
   font-size: 0.76rem;
   font-weight: 600;
 }
@@ -864,17 +888,17 @@ h2 {
   width: 100%;
   min-height: 2.9rem;
   padding: 0.75rem 0.85rem;
-  border: 1px solid rgba(235, 244, 230, 0.25);
+  border: 1px solid var(--border-strong);
   border-radius: 2px;
-  background: rgba(240, 238, 230, 0.04);
-  color: var(--paper);
+  background: var(--card);
+  color: var(--ink);
   font: inherit;
   font-size: 0.84rem;
 }
 
 .contact-form select option {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--card);
+  color: var(--ink);
 }
 
 .contact-form textarea {
@@ -885,8 +909,8 @@ h2 {
 .contact-form input:focus,
 .contact-form select:focus,
 .contact-form textarea:focus {
-  border-color: var(--accent);
-  outline: 2px solid rgba(196, 243, 107, 0.2);
+  border-color: var(--accent-deep);
+  outline: 2px solid rgba(232, 121, 58, 0.2);
 }
 
 .contact-form button {
@@ -902,12 +926,14 @@ h2 {
 }
 
 .button-light {
-  border-color: var(--paper);
-  background: var(--paper);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .button-light:hover {
-  color: var(--paper);
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  color: var(--ink);
 }
 
 .contact-phone {
@@ -927,7 +953,7 @@ h2 {
 
 .contact-bottom b {
   margin-left: 0.4rem;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .contact-orb {
@@ -936,7 +962,7 @@ h2 {
   right: -15rem;
   width: 39rem;
   aspect-ratio: 1;
-  border: 1px solid rgba(196, 243, 107, 0.1);
+  border: 1px solid rgba(247, 148, 104, 0.18);
   border-radius: 50%;
 }
 
@@ -944,7 +970,7 @@ h2 {
 .contact-orb::after {
   position: absolute;
   inset: 3rem;
-  border: 1px solid rgba(196, 243, 107, 0.08);
+  border: 1px solid rgba(46, 107, 92, 0.14);
   border-radius: 50%;
   content: "";
 }
@@ -966,11 +992,11 @@ h2 {
 }
 
 .brand-footer {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .site-footer > a:last-child {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 @media (max-width: 900px) {
@@ -1060,7 +1086,7 @@ h2 {
     align-items: center;
     gap: 0.6rem;
     border-bottom: 0;
-    color: var(--accent);
+    color: var(--secondary);
     font-weight: 650;
   }
 
