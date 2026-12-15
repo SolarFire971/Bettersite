@@ -8,9 +8,19 @@
       content="Karukera Studio, studio de production audiovisuelle et immersive en Guadeloupe. Donnez vie à vos projets, de la Caraïbe au monde."
     >
     <title>Karukera Studio — Création & production en Guadeloupe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-label" id="cursor-label" aria-hidden="true"></div>
     <header class="site-header">
       <a class="brand" href="#accueil" aria-label="Karukera Studio, accueil">
         <span class="brand-mark" aria-hidden="true">K</span>
@@ -46,7 +56,7 @@
           <p class="hero-location"><span aria-hidden="true">✳</span> De la Caraïbe vers le monde</p>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-cursor="view" data-cursor-text="Studio">
           <img
             src="https://www.karukerastudio.com/assets/images/Karukera_Studio_salle_3D.jpg"
             alt="Espace de production et de post-production de Karukera Studio"
@@ -229,7 +239,7 @@
             </p>
             <a class="text-link" href="#contact">Imaginons la suite ensemble <span aria-hidden="true">↗</span></a>
           </div>
-          <figure class="work-image">
+          <figure class="work-image" data-cursor="view" data-cursor-text="Voir">
             <img
               src="https://www.karukerastudio.com/assets/images/Regie_Video.jpg"
               alt="Régie vidéo et stations de montage de Karukera Studio"
@@ -322,6 +332,76 @@
     </footer>
     <script>
       document.documentElement.classList.add("js-enabled");
+
+      const supportsCustomCursor = window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (min-width: 901px)"
+      ).matches;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (supportsCustomCursor && !prefersReducedMotion) {
+        const cursorDot = document.querySelector("#cursor-dot");
+        const cursorRing = document.querySelector("#cursor-ring");
+        const cursorLabel = document.querySelector("#cursor-label");
+        const cursorGlow = document.querySelector("#cursor-glow");
+        let pointerX = window.innerWidth / 2;
+        let pointerY = window.innerHeight / 2;
+        let ringX = pointerX;
+        let ringY = pointerY;
+        let glowX = pointerX;
+        let glowY = pointerY;
+
+        document.body.classList.add("has-custom-cursor", "cursor-hide");
+
+        const placeCursor = () => {
+          cursorDot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+          const labelScale = document.body.classList.contains("cursor-view") ? 1 : 0;
+          cursorLabel.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, calc(-50% + 2.4rem)) scale(${labelScale})`;
+        };
+
+        window.addEventListener("pointermove", (event) => {
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          placeCursor();
+          document.body.classList.remove("cursor-hide");
+        }, { passive: true });
+
+        const animateCursor = () => {
+          ringX += (pointerX - ringX) * 0.22;
+          ringY += (pointerY - ringY) * 0.22;
+          glowX += (pointerX - glowX) * 0.08;
+          glowY += (pointerY - glowY) * 0.08;
+          cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+          cursorGlow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
+          window.requestAnimationFrame(animateCursor);
+        };
+
+        window.requestAnimationFrame(animateCursor);
+        window.addEventListener("blur", () => document.body.classList.add("cursor-hide"));
+        document.addEventListener("pointerout", (event) => {
+          if (!event.relatedTarget) {
+            document.body.classList.add("cursor-hide");
+          }
+        });
+
+        document.querySelectorAll("a, button, summary, [data-cursor]").forEach((target) => {
+          target.addEventListener("pointerenter", () => {
+            if (target.dataset.cursor === "view") {
+              document.body.classList.remove("cursor-link");
+              document.body.classList.add("cursor-view");
+              cursorLabel.textContent = target.dataset.cursorText || "Voir";
+              placeCursor();
+            } else if (target.matches("a, button, summary")) {
+              document.body.classList.remove("cursor-view");
+              document.body.classList.add("cursor-link");
+              placeCursor();
+            }
+          });
+          target.addEventListener("pointerleave", () => {
+            document.body.classList.remove("cursor-view", "cursor-link");
+            placeCursor();
+          });
+        });
+      }
 
       const menuToggle = document.querySelector(".menu-toggle");
       const mainNav = document.querySelector("#main-nav");

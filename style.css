@@ -16,8 +16,9 @@
   --border: #e7dece;
   --border-strong: #c9b994;
   --line: var(--border);
+  --font-mono: "JetBrains Mono", monospace;
   --page-gutter: clamp(1.25rem, 6vw, 6.5rem);
-  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  font-family: "Outfit", "Avenir Next", Avenir, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -41,6 +42,110 @@ body {
 img {
   display: block;
   width: 100%;
+}
+
+.cursor-glow,
+.cursor-dot,
+.cursor-ring,
+.cursor-label {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.cursor-glow {
+  z-index: 1;
+  width: 37.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 148, 104, 0.12), transparent 70%);
+  mix-blend-mode: multiply;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.cursor-dot {
+  z-index: 10001;
+  width: 0.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent-deep);
+  transform: translate(-50%, -50%);
+  transition: opacity 180ms ease, width 180ms ease, height 180ms ease;
+}
+
+.cursor-ring {
+  z-index: 10000;
+  width: 2.625rem;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--accent-deep);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 350ms cubic-bezier(0.16, 1, 0.3, 1), height 350ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease, background 300ms ease, opacity 180ms ease;
+  will-change: transform;
+}
+
+.cursor-label {
+  z-index: 10002;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: translate(-50%, calc(-50% + 2.4rem)) scale(0);
+  opacity: 0;
+  transition: opacity 300ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  body.has-custom-cursor {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: text;
+  }
+
+  body.has-custom-cursor main,
+  body.has-custom-cursor .site-footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  body.has-custom-cursor .cursor-glow,
+  body.has-custom-cursor .cursor-dot,
+  body.has-custom-cursor .cursor-ring,
+  body.has-custom-cursor .cursor-label {
+    display: block;
+  }
+
+  body.cursor-view .cursor-ring {
+    width: 5.625rem;
+    border-color: transparent;
+    background: radial-gradient(circle, rgba(247, 148, 104, 0.2), transparent 70%);
+  }
+
+  body.cursor-view .cursor-label {
+    opacity: 1;
+  }
+
+  body.cursor-link .cursor-ring {
+    width: 3.75rem;
+  }
+
+  body.cursor-hide .cursor-dot,
+  body.cursor-hide .cursor-ring,
+  body.cursor-hide .cursor-label {
+    opacity: 0;
+  }
 }
 
 a {
@@ -200,6 +305,7 @@ a:focus-visible {
   gap: 0.7rem;
   margin: 0 0 1.6rem;
   color: var(--secondary);
+  font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -329,6 +435,7 @@ h2 em {
 
 .caption-index {
   color: #ffb088;
+  font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
 }
@@ -479,6 +586,7 @@ h2 {
 
 .card-number {
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
 }
@@ -558,6 +666,7 @@ h2 {
   min-height: 1.25rem;
   margin: 0 0 0.6rem;
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: 0.74rem;
 }
 
@@ -596,6 +705,7 @@ h2 {
 
 .pricing-table thead th {
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -922,6 +1032,7 @@ h2 {
 .form-note {
   margin: 0.25rem 0 0;
   color: var(--muted);
+  font-family: var(--font-mono);
   font-size: 0.7rem;
 }
 
